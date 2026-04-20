@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeuralPulse — Your daily source for AI breakthroughs, tech analysis, and the future of intelligent systems.">
+  <meta name="robots" content="index, follow">
+  <title>NeuralPulse — AI & Tech Intelligence</title>
+
+  <!-- Schema.org structured data for rich results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "NeuralPulse",
+    "url": "https://yoursite.com",
+    "description": "AI and technology news, analysis, and deep dives",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://yoursite.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #18181f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #00e5ff;
+      --accent2: #7c3aed;
+      --text: #e8e8f0;
+      --muted: #7070a0;
+      --red: #ff4d6d;
+      --green: #00ffa3;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ──────────────── NOISE TEXTURE ──────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ──────────────── AD SLOTS ──────────────── */
+    .ad-slot {
+      background: var(--surface2);
+      border: 1px dashed rgba(0,229,255,0.15);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      position: relative;
+    }
+    .ad-slot::before {
+      content: 'Ad';
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-size: 9px;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+    .ad-leaderboard { width: 100%; height: 90px; }
+    .ad-rectangle { width: 300px; height: 250px; }
+    .ad-sidebar-tall { width: 300px; height: 600px; }
+    .ad-in-article { width: 100%; max-width: 728px; height: 90px; margin: 2rem auto; }
+
+    /* ──────────────── HEADER ──────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      padding: 0.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Leaderboard ad at very top */
+    .header-ad-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 8px 2rem;
+      background: rgba(0,0,0,0.2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-main {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      grid-column: 2;
+      text-align: center;
+    }
+    .logo span { color: var(--red); -webkit-text-fill-color: var(--red); }
+
+    .header-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .nav-bar {
+      border-top: 1px solid var(--border);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-bar a {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.6rem 0.75rem;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover, .nav-bar a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ──────────────── BREAKING TICKER ──────────────── */
+    .ticker-wrap {
+      background: var(--accent);
+      overflow: hidden;
+      padding: 0.4rem 0;
+    }
+    .ticker-label {
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0 1rem;
+      position: absolute;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      z-index: 2;
+    }
+    .ticker-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-scroll {
+      display: flex;
+      animation: ticker 30s linear infinite;
+      padding-left: 140px;
+    }
+    .ticker-scroll span {
+      color: #000;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding: 0 3rem;
+    }
+    .ticker-scroll span::after {
+      content: '◆';
+      margin-left: 3rem;
+      opacity: 0.4;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ──────────────── MAIN LAYOUT ──────────────── */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 3rem;
+      padding: 2.5rem 0;
+    }
+
+    /* ──────────────── HERO ──────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-main {
+      grid-row: 1 / 3;
+      position: relative;
+      overflow: hidden;
+      min-height: 480px;
+      cursor: pointer;
+    }
+    .hero-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .hero-main:hover .hero-main-img { transform: scale(1.03); }
+    .hero-main-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+    }
+    .hero-main-content {
+      position: absolute;
+      bottom: 0;
+      padding: 2rem;
+    }
+
+    .hero-secondary {
+      background: var(--surface);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      min-height: 220px;
+    }
+    .hero-secondary:hover { background: var(--surface2); }
+    .hero-secondary-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      opacity: 0.3;
+      transition: opacity 0.3s;
+    }
+    .hero-secondary:hover .hero-secondary-bg { opacity: 0.4; }
+    .hero-secondary-content { position: relative; }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .tag-ai { background: rgba(0,229,255,0.15); color: var(--accent); }
+    .tag-llm { background: rgba(124,58,237,0.15); color: #a78bfa; }
+    .tag-hardware { background: rgba(255,77,109,0.15); color: var(--red); }
+    .tag-business { background: rgba(0,255,163,0.15); color: var(--green); }
+    .tag-policy { background: rgba(255,200,0,0.15); color: #ffd60a; }
+
+    .headline-xl {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .headline-lg {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .headline-md {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .headline-sm {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .byline {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .byline b { color: var(--accent); font-weight: 500; }
+
+    .excerpt {
+      font-size: 14px;
+      color: rgba(232,232,240,0.7);
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ──────────────── SECTION HEADER ──────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.5rem 0 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), transparent);
+    }
+    .section-link {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .section-link:hover { opacity: 1; }
+
+    /* ──────────────── ARTICLE GRID ──────────────── */
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .article-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(0,229,255,0.25);
+      transform: translateY(-2px);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--surface2);
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.05); }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      opacity: 0.2;
+    }
+
+    .card-body { padding: 1.1rem; }
+    .card-footer {
+      padding: 0.6rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .read-time {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .save-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .save-btn:hover { color: var(--accent); }
+
+    /* ──────────────── LIST ARTICLE ──────────────── */
+    .article-list { display: flex; flex-direction: column; gap: 0; }
+    .list-item {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { background: rgba(255,255,255,0.02); }
+    .list-item-img {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--surface2);
+    }
+    .list-rank {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+    }
+
+    /* ──────────────── SIDEBAR ──────────────── */
+    .sidebar { position: relative; }
+    .sidebar-sticky {
+      position: sticky;
+      top: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .widget-header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .widget-body { padding: 1rem; }
+
+    .trending-item {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .trending-item:last-child { border-bottom: none; }
+    .trending-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: rgba(0,229,255,0.2);
+      line-height: 1;
+      min-width: 28px;
+    }
+
+    /* ──────────────── NEWSLETTER ──────────────── */
+    .newsletter-strip {
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,229,255,0.1));
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 2px;
+      padding: 2rem;
+      text-align: center;
+      margin: 2.5rem 0;
+    }
+    .newsletter-strip h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .newsletter-strip p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 1rem;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      font-family: var(--font-body);
+      font-size: 14px;
+      border-radius: 2px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-form input:focus { border-color: var(--accent); }
+    .newsletter-form input::placeholder { color: var(--muted); }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    /* ──────────────── STAT BAR ──────────────── */
+    .stat-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .stat-item {
+      background: var(--surface);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* ──────────────── ARTICLE PAGE (inline demo) ──────────────── */
+    .article-page {
+      display: none;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .article-page.active { display: grid; grid-template-columns: 1fr 300px; gap: 3rem; }
+    .article-body { max-width: 720px; }
+    .article-hero-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .article-headline {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+      margin-bottom: 1.5rem;
+    }
+    .article-content p {
+      color: rgba(232,232,240,0.8);
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+    }
+    .article-content h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin: 2rem 0 1rem;
+      color: #fff;
+    }
+    .article-content blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 0.5rem 1.5rem;
+      margin: 1.5rem 0;
+      background: var(--surface);
+      border-radius: 0 2px 2px 0;
+    }
+    .article-content blockquote p {
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    /* ──────────────── FOOTER ──────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      margin-top: 4rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto 2rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+    }
+    .footer-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(232,232,240,0.6);
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ──────────────── PAGE STATES ──────────────── */
+    .home-content { display: block; }
+    .home-content.hidden { display: none; }
+
+    /* ──────────────── RESPONSIVE ──────────────── */
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .article-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-secondary { display: none; }
+      .article-grid { grid-template-columns: 1fr; }
+      .header-main { grid-template-columns: auto 1fr; }
+      .logo { grid-column: 1; }
+      nav { display: none; }
+      .stat-bar { grid-template-columns: repeat(2,1fr); }
+      .newsletter-form { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .headline-xl { font-size: 1.8rem; }
+    }
+
+    /* ──────────────── ANIMATIONS ──────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.5s ease forwards;
+      opacity: 0;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    /* ──────────────── PULSE DOT ──────────────── */
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ TOP AD (LEADERBOARD) -->
+<div class="header-ad-wrap">
+  <!-- REPLACE WITH: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+  <!-- <ins class="adsbygoogle" data-ad-slot="YOUR_SLOT_ID" data-ad-format="auto"></ins> -->
+  <div class="ad-slot ad-leaderboard">728×90 — Leaderboard Ad (above the fold = highest CPM)</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ HEADER -->
+<header class="site-header">
+  <div class="header-main">
+    <div class="header-meta"><span class="live-dot"></span>Live Coverage · Mon, Apr 20, 2026</div>
+    <a href="#" class="logo" onclick="showHome(event)">Neural<span style="-webkit-text-fill-color:var(--red);color:var(--red)">Pulse</span></a>
+    <nav>
+      <a href="#">Newsletter</a>
+      <a href="#">About</a>
+      <a href="#">Advertise</a>
+    </nav>
+  </div>
+  <div class="nav-bar container">
+    <a href="#" class="active" onclick="showHome(event)">All</a>
+    <a href="#" onclick="filterTag(event,'ai')">Artificial Intelligence</a>
+    <a href="#" onclick="filterTag(event,'llm')">Large Language Models</a>
+    <a href="#" onclick="filterTag(event,'hardware')">Hardware</a>
+    <a href="#" onclick="filterTag(event,'policy')">Policy & Safety</a>
+    <a href="#" onclick="filterTag(event,'business')">Business</a>
+    <a href="#" onclick="filterTag(event,'research')">Research</a>
+    <a href="#" onclick="showArticle(event)">📰 Sample Article</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-container">
+    <div class="ticker-label">Breaking</div>
+    <div class="ticker-scroll" id="ticker">
+      <span>OpenAI announces GPT-5 Turbo with 4x speed improvements</span>
+      <span>EU AI Act enforcement begins Q3 — major fines expected for non-compliance</span>
+      <span>NVIDIA unveils Blackwell Ultra B300 GPU for inference at scale</span>
+      <span>Anthropic raises $3B at $40B valuation in Series F round</span>
+      <span>Google DeepMind publishes Gemini 2.5 benchmark results showing SOTA on reasoning</span>
+      <span>Meta open-sources Llama 4 with 70B and 400B parameter models</span>
+      <span>Microsoft Copilot integrated into all Office 365 plans starting May</span>
+      <span>OpenAI announces GPT-5 Turbo with 4x speed improvements</span>
+      <span>EU AI Act enforcement begins Q3 — major fines expected for non-compliance</span>
+      <span>NVIDIA unveils Blackwell Ultra B300 GPU for inference at scale</span>
+      <span>Anthropic raises $3B at $40B valuation in Series F round</span>
+      <span>Google DeepMind publishes Gemini 2.5 benchmark results showing SOTA on reasoning</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ MAIN CONTENT -->
+<main>
+
+  <!-- ──────────── HOME PAGE ──────────── -->
+  <div class="home-content container" id="homeContent">
+
+    <!-- ── HERO ── -->
+    <div class="layout" style="padding-top:2rem; padding-bottom:0;">
+      <div>
+        <div class="hero fade-up">
+          <!-- MAIN HERO CARD -->
+          <div class="hero-main" onclick="showArticle(event)">
+            <img class="hero-main-img"
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80"
+              alt="AI Neural Network" loading="lazy">
+            <div class="hero-main-overlay"></div>
+            <div class="hero-main-content">
+              <span class="tag tag-ai">Artificial Intelligence</span>
+              <h1 class="headline-xl">GPT-5 Turbo Runs 4× Faster — Is This the End of Latency-Bound AI?</h1>
+              <p class="excerpt" style="max-width:540px;">OpenAI's latest model cuts inference time by 75% while maintaining benchmark parity, signaling a new era where speed, not intelligence, becomes the competitive frontier.</p>
+              <div class="byline">By <b>Sarah Chen</b> · 3 hours ago · 8 min read</div>
+            </div>
+          </div>
+
+          <!-- SECONDARY HERO -->
+          <div class="hero-secondary" onclick="showArticle(event)">
+            <img class="hero-secondary-bg"
+              src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=70"
+              alt="Robot" loading="lazy">
+            <div class="hero-secondary-content">
+              <span class="tag tag-hardware">Hardware</span>
+              <h2 class="headline-lg">NVIDIA's B300 GPU: 10 Petaflops in a Single Rack Unit</h2>
+              <div class="byline">By <b>James Park</b> · 5 hours ago</div>
+            </div>
+          </div>
+
+          <div class="hero-secondary" onclick="showArticle(event)">
+            <img class="hero-secondary-bg"
+              src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=600&q=70"
+              alt="Policy" loading="lazy">
+            <div class="hero-secondary-content">
+              <span class="tag tag-policy">Policy</span>
+              <h2 class="headline-lg">EU AI Act: Which Companies Face Fines First?</h2>
+              <div class="byline">By <b>Mia Hoffman</b> · 7 hours ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR PREVIEW (desktop only) -->
+      <div class="sidebar" style="padding-top:0;">
+        <div style="display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:120px;">
+          <!-- 300×250 Ad -->
+          <div class="ad-slot ad-rectangle">300×250 — High-Value Rectangle Ad</div>
+
+          <!-- Trending Widget -->
+          <div class="widget">
+            <div class="widget-header">🔥 Trending Now</div>
+            <div class="widget-body">
+              <div class="trending-item" onclick="showArticle(event)">
+                <div class="trending-num">01</div>
+                <div>
+                  <div class="headline-sm">Why Mamba Architecture Could Replace Transformers</div>
+                  <div class="byline">47k reads</div>
+                </div>
+              </div>
+              <div class="trending-item" onclick="showArticle(event)">
+                <div class="trending-num">02</div>
+                <div>
+                  <div class="headline-sm">The $10B Bet on Nuclear Power for AI Data Centers</div>
+                  <div class="byline">31k reads</div>
+                </div>
+              </div>
+              <div class="trending-item" onclick="showArticle(event)">
+                <div class="trending-num">03</div>
+                <div>
+                  <div class="headline-sm">Anthropic's Constitutional AI: A Deep Dive</div>
+                  <div class="byline">28k reads</div>
+                </div>
+              </div>
+              <div class="trending-item" onclick="showArticle(event)">
+                <div class="trending-num">04</div>
+                <div>
+                  <div class="headline-sm">Edge AI: Why On-Device Models Are Winning</div>
+                  <div class="byline">19k reads</div>
+                </div>
+              </div>
+              <div class="trending-item" onclick="showArticle(event)">
+                <div class="trending-num">05</div>
+                <div>
+                  <div class="headline-sm">The Benchmark Wars: MMLU vs. ARC vs. HumanEval</div>
+                  <div class="byline">14k reads</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LAYOUT MAIN AREA ── -->
+    <div class="layout">
+      <div>
+
+        <!-- ── STATS ── -->
+        <div class="stat-bar fade-up delay-1">
+          <div class="stat-item">
+            <div class="stat-value">2,847</div>
+            <div class="stat-label">Articles Published</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">94k</div>
+            <div class="stat-label">Monthly Readers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">4.2m</div>
+            <div class="stat-label">Annual Pageviews</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">380+</div>
+            <div class="stat-label">Topics Covered</div>
+          </div>
+        </div>
+
+        <!-- ── LATEST AI SECTION ── -->
+        <div class="section-header fade-up delay-2">
+          <h2 class="section-title">Latest in AI</h2>
+          <div class="section-line"></div>
+          <a href="#" class="section-link">View all →</a>
+        </div>
+
+        <div class="article-grid fade-up delay-2">
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1676573025195-12c0a4ad6804?w=500&q=70" alt="LLM" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="tag tag-llm">LLM</span>
+              <div class="headline-md">Llama 4's Mixture-of-Experts: How Meta Built a 400B Model Nobody Can Afford to Run</div>
+              <p class="excerpt">Meta's open-source bet pays off in benchmarks but raises serious questions about access equity...</p>
+              <div class="byline">By <b>Alex Rivera</b> · 2h ago</div>
+            </div>
+            <div class="card-footer">
+              <span class="read-time">⏱ 6 min read</span>
+              <button class="save-btn" onclick="event.stopPropagation()">🔖</button>
+            </div>
+          </div>
+
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=500&q=70" alt="Research" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="tag tag-ai">Research</span>
+              <div class="headline-md">Reinforcement Learning From Human Feedback Is Broken — Here's What Comes Next</div>
+              <p class="excerpt">A landmark paper from Stanford challenges the foundational assumptions of modern AI alignment techniques...</p>
+              <div class="byline">By <b>Priya Nair</b> · 4h ago</div>
+            </div>
+            <div class="card-footer">
+              <span class="read-time">⏱ 11 min read</span>
+              <button class="save-btn" onclick="event.stopPropagation()">🔖</button>
+            </div>
+          </div>
+
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1650654048596-68f3272e0c7e?w=500&q=70" alt="Chip" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="tag tag-hardware">Hardware</span>
+              <div class="headline-md">Cerebras Wafer-Scale Engine 3 Breaks the Memory Bandwidth Wall</div>
+              <p class="excerpt">The startup bets everything on a single 4nm wafer the size of a dinner plate — and it's paying off...</p>
+              <div class="byline">By <b>Tom Okafor</b> · 6h ago</div>
+            </div>
+            <div class="card-footer">
+              <span class="read-time">⏱ 7 min read</span>
+              <button class="save-btn" onclick="event.stopPropagation()">🔖</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── IN-ARTICLE AD ── -->
+        <div style="display:flex;justify-content:center;margin:2rem 0;">
+          <!-- REPLACE WITH ADSENSE: <ins class="adsbygoogle" data-ad-slot="YOUR_SLOT" data-ad-format="auto"></ins> -->
+          <div class="ad-slot ad-in-article">728×90 — In-Feed Ad (high viewability = premium CPM)</div>
+        </div>
+
+        <!-- ── BUSINESS & POLICY SECTION ── -->
+        <div class="section-header">
+          <h2 class="section-title">Business & Policy</h2>
+          <div class="section-line"></div>
+          <a href="#" class="section-link">View all →</a>
+        </div>
+
+        <div class="article-grid-2">
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500&q=70" alt="Business" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="tag tag-business">Business</span>
+              <div class="headline-md">The $100B AI Infrastructure Boom: Who's Really Winning?</div>
+              <p class="excerpt">Follow the money through hyperscaler capex reports, sovereign AI funds, and the quiet companies supplying the picks and shovels of the AI gold rush.</p>
+              <div class="byline">By <b>Sarah Chen</b> · 1d ago</div>
+            </div>
+            <div class="card-footer">
+              <span class="read-time">⏱ 14 min read</span>
+              <button class="save-btn" onclick="event.stopPropagation()">🔖</button>
+            </div>
+          </div>
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=500&q=70" alt="Policy" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="tag tag-policy">Policy</span>
+              <div class="headline-md">Inside the EU AI Act: 12 Things Every AI Company Must Do by October</div>
+              <p class="excerpt">A compliance breakdown every developer, founder, and product manager building AI systems in Europe needs to read now.</p>
+              <div class="byline">By <b>Mia Hoffman</b> · 1d ago</div>
+            </div>
+            <div class="card-footer">
+              <span class="read-time">⏱ 9 min read</span>
+              <button class="save-btn" onclick="event.stopPropagation()">🔖</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── NEWSLETTER STRIP ── -->
+        <div class="newsletter-strip">
+          <h3>Stay Ahead of the Curve</h3>
+          <p>5,000+ AI professionals get our weekly briefing. No hype, just signal.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com">
+            <button class="btn-primary">Subscribe Free</button>
+          </div>
+        </div>
+
+        <!-- ── DEEP DIVES ── -->
+        <div class="section-header">
+          <h2 class="section-title">Deep Dives</h2>
+          <div class="section-line"></div>
+          <a href="#" class="section-link">View all →</a>
+        </div>
+
+        <div class="article-list">
+          <div class="list-item" onclick="showArticle(event)">
+            <div>
+              <div class="list-rank">01</div>
+              <span class="tag tag-ai">Analysis</span>
+              <div class="headline-md">How Transformers Actually Work: A Visual Guide for Engineers Who Skipped the Math</div>
+              <div class="byline" style="margin-top:0.3rem;">By <b>James Park</b> · 3d ago · 22 min read · 89k reads</div>
+            </div>
+            <img class="list-item-img" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=200&q=60" alt="Transformer" loading="lazy">
+          </div>
+          <div class="list-item" onclick="showArticle(event)">
+            <div>
+              <div class="list-rank">02</div>
+              <span class="tag tag-llm">LLM</span>
+              <div class="headline-md">Context Windows at 10 Million Tokens: The Good, Bad, and Hallucinatory</div>
+              <div class="byline" style="margin-top:0.3rem;">By <b>Priya Nair</b> · 4d ago · 18 min read · 67k reads</div>
+            </div>
+            <img class="list-item-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=200&q=60" alt="Memory" loading="lazy">
+          </div>
+          <div class="list-item" onclick="showArticle(event)">
+            <div>
+              <div class="list-rank">03</div>
+              <span class="tag tag-business">Business</span>
+              <div class="headline-md">Open Source vs. Closed: The Business Model War That Will Define AI's Future</div>
+              <div class="byline" style="margin-top:0.3rem;">By <b>Alex Rivera</b> · 5d ago · 15 min read · 54k reads</div>
+            </div>
+            <img class="list-item-img" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=200&q=60" alt="Open Source" loading="lazy">
+          </div>
+          <div class="list-item" onclick="showArticle(event)">
+            <div>
+              <div class="list-rank">04</div>
+              <span class="tag tag-policy">Safety</span>
+              <div class="headline-md">Alignment Tax: Why Making AI Safe Costs More Than You Think</div>
+              <div class="byline" style="margin-top:0.3rem;">By <b>Tom Okafor</b> · 6d ago · 20 min read · 41k reads</div>
+            </div>
+            <img class="list-item-img" src="https://images.unsplash.com/photo-1507146153580-69a1fe6d8aa1?w=200&q=60" alt="Safety" loading="lazy">
+          </div>
+        </div>
+
+        <!-- ── ANOTHER IN-FEED AD ── -->
+        <div style="display:flex;justify-content:center;margin:2rem 0;">
+          <div class="ad-slot ad-in-article">728×90 — In-Content Ad #2</div>
+        </div>
+
+        <!-- ── MORE ARTICLES ── -->
+        <div class="section-header">
+          <h2 class="section-title">More Stories</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="article-grid">
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=400&q=60" alt="AI Art" loading="lazy"></div>
+            <div class="card-body">
+              <span class="tag tag-ai">Generative AI</span>
+              <div class="headline-sm">Sora 2.0 vs. Runway Gen-4: The Video Generation Showdown</div>
+              <div class="byline">By <b>Sarah Chen</b> · 2d ago</div>
+            </div>
+          </div>
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=60" alt="Space AI" loading="lazy"></div>
+            <div class="card-body">
+              <span class="tag tag-ai">Science</span>
+              <div class="headline-sm">NASA Uses AI to Discover 12 New Exoplanets in Kepler Data</div>
+              <div class="byline">By <b>Mia Hoffman</b> · 2d ago</div>
+            </div>
+          </div>
+          <div class="card" onclick="showArticle(event)">
+            <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=60" alt="Robot" loading="lazy"></div>
+            <div class="card-body">
+              <span class="tag tag-hardware">Robotics</span>
+              <div class="headline-sm">Figure 02 Robot Now Handles 80% of Amazon Warehouse Tasks</div>
+              <div class="byline">By <b>James Park</b> · 3d ago</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="sidebar">
+        <div class="sidebar-sticky">
+
+          <!-- Tall 300×600 Ad -->
+          <div class="ad-slot ad-sidebar-tall">
+            300×600 — Half Page Ad<br><small style="opacity:0.5;">(highest CPM placement)</small>
+          </div>
+
+          <!-- Newsletter Widget -->
+          <div class="widget">
+            <div class="widget-header">📬 Newsletter</div>
+            <div class="widget-body">
+              <p style="font-size:13px;color:var(--muted);margin-bottom:1rem;">Weekly briefing for AI professionals. No fluff.</p>
+              <input type="email" placeholder="your@email.com" style="width:100%;background:rgba(0,0,0,0.4);border:1px solid var(--border);color:var(--text);padding:0.5rem 0.75rem;font-size:13px;border-radius:2px;outline:none;margin-bottom:0.5rem;">
+              <button class="btn-primary" style="width:100%;">Subscribe Free</button>
+            </div>
+          </div>
+
+          <!-- 300×250 Second Ad -->
+          <div class="ad-slot ad-rectangle">300×250 — Rectangle Ad #2</div>
+
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ──────────── ARTICLE PAGE (Sample) ──────────── -->
+  <div class="article-page" id="articlePage">
+    <article class="article-body">
+      <div style="margin-bottom:1rem;">
+        <a href="#" onclick="showHome(event)" style="font-size:12px;color:var(--muted);letter-spacing:0.06em;">← Back to NeuralPulse</a>
+      </div>
+      <span class="tag tag-ai" style="margin-bottom:0.75rem;display:inline-block;">Artificial Intelligence</span>
+      <h1 class="article-headline">GPT-5 Turbo Runs 4× Faster — Is This the End of Latency-Bound AI?</h1>
+      <div class="article-meta">
+        <span>By <b style="color:var(--accent);">Sarah Chen</b></span>
+        <span>·</span>
+        <span>April 20, 2026</span>
+        <span>·</span>
+        <span>8 min read</span>
+        <span>·</span>
+        <span>23,847 reads</span>
+      </div>
+
+      <!-- IN-ARTICLE AD: above fold inside article -->
+      <div style="display:flex;justify-content:center;margin-bottom:1.5rem;">
+        <!-- <ins class="adsbygoogle" data-ad-slot="YOUR_SLOT" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+        <div class="ad-slot" style="width:100%;height:90px;">728×90 — Article Top Ad (highest article CPM)</div>
+      </div>
+
+      <img class="article-hero-img"
+        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
+        alt="GPT-5 Turbo" loading="lazy">
+
+      <div class="article-content">
+        <p>OpenAI's newest model, GPT-5 Turbo, has just shipped to all API customers — and the benchmark numbers are quietly devastating to every latency-sensitive competitor. In internal testing across 14 distinct task categories, the model completed responses in an average of 340 milliseconds, compared to GPT-5's 1.2 seconds and GPT-4o's 1.8 seconds.</p>
+
+        <p>This isn't just a quality-of-life improvement. For the class of applications that live and die by sub-second response times — conversational agents, real-time code completion, live voice interfaces — this is the difference between a product that feels magical and one that feels broken.</p>
+
+        <blockquote>
+          <p>"Speed at reasoning parity is the new moat. The intelligence war is mostly over — now it's an engineering war." — Anonymous senior engineer, former Google Brain</p>
+        </blockquote>
+
+        <h2>How Did They Do It?</h2>
+        <p>OpenAI hasn't published a technical report yet, which is telling. But from reverse-engineering benchmark patterns and speaking to four current and former OpenAI employees (all on condition of anonymity), a picture is emerging: GPT-5 Turbo is likely a heavily distilled version of GPT-5, trained using speculative decoding and aggressive quantization at inference time.</p>
+
+        <p>Speculative decoding — where a small "draft" model generates tokens quickly and a larger model verifies them in parallel — has been the open secret of inference optimization for two years. But OpenAI appears to have pushed the technique further than anyone has publicly disclosed, tuning the draft model specifically on GPT-5's output distribution to maximize acceptance rate.</p>
+
+        <!-- IN-ARTICLE MID AD -->
+        <div style="display:flex;justify-content:center;margin:2rem 0;">
+          <div class="ad-slot ad-in-article">728×90 — Mid-Article Ad (2nd highest CPM in article)</div>
+        </div>
+
+        <h2>Who Gets Hurt?</h2>
+        <p>Anthropic's Claude 3.7 Sonnet remains the quality benchmark on many coding and reasoning tasks, but Sonnet's latency profile — excellent for a frontier model, still not "instant" — suddenly looks more exposed. Google's Gemini 2.5 Flash was the undisputed speed king at frontier quality; that crown just got contested.</p>
+
+        <p>For enterprise buyers who've been telling themselves "we need quality, not speed," this removes one of the last reasons to not default-consolidate onto OpenAI's API. The business implications are significant. Per-token pricing for Turbo is 40% cheaper than GPT-5, meaning cost-sensitivity arguments also evaporate.</p>
+
+        <h2>The Latency Endgame</h2>
+        <p>The deeper question is what "fast enough" means. Human conversational response time comfortably registers anything under 200ms as instantaneous. At 340ms, GPT-5 Turbo is in the uncanny valley — fast enough to feel nearly instant in voice, but still perceptibly delayed to a trained ear.</p>
+
+        <p>The next frontier, and OpenAI almost certainly has a roadmap for it, is sub-100ms at frontier quality. When that arrives, the application design space for AI changes again — not incrementally, but categorically.</p>
+
+        <!-- BOTTOM IN-ARTICLE AD -->
+        <div style="display:flex;justify-content:center;margin:2rem 0;">
+          <div class="ad-slot ad-in-article">728×90 — Article Bottom Ad</div>
+        </div>
+
+        <p>For now, developers should update their latency assumptions, reprice their usage estimates, and seriously reconsider any architectural decisions made with GPT-4-era response times as the baseline. The game changed this morning.</p>
+      </div>
+
+      <!-- AUTHOR BOX -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:1.25rem;margin-top:2rem;display:flex;gap:1rem;align-items:flex-start;">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.4rem;color:#000;">SC</div>
+        <div>
+          <div style="font-weight:600;margin-bottom:0.2rem;">Sarah Chen</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:0.5rem;">Senior AI Correspondent, NeuralPulse. Former ML engineer at DeepMind.</div>
+          <div style="font-size:12px;color:var(--accent);">Follow @sarahchen_ai</div>
+        </div>
+      </div>
+
+      <!-- RELATED ARTICLES -->
+      <div class="section-header" style="margin-top:2.5rem;">
+        <h2 class="section-title">Related Articles</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="article-grid" style="grid-template-columns:repeat(2,1fr);">
+        <div class="card" onclick="return false">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&q=60" alt="Related" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag tag-hardware">Hardware</span>
+            <div class="headline-sm">NVIDIA's B300 GPU: 10 Petaflops in a Single Rack Unit</div>
+            <div class="byline">5h ago</div>
+          </div>
+        </div>
+        <div class="card" onclick="return false">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=400&q=60" alt="Related" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag tag-llm">LLM</span>
+            <div class="headline-sm">RLHF Is Broken — Here's What Comes Next</div>
+            <div class="byline">4h ago</div>
+          </div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- ARTICLE SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-sticky">
+        <div class="ad-slot ad-rectangle">300×250 — Article Sidebar Ad</div>
+        <div class="widget">
+          <div class="widget-header">🔥 Trending Now</div>
+          <div class="widget-body">
+            <div class="trending-item"><div class="trending-num">01</div><div><div class="headline-sm">Why Mamba Could Replace Transformers</div></div></div>
+            <div class="trending-item"><div class="trending-num">02</div><div><div class="headline-sm">Nuclear Power for AI Data Centers</div></div></div>
+            <div class="trending-item"><div class="trending-num">03</div><div><div class="headline-sm">Constitutional AI Deep Dive</div></div></div>
+          </div>
+        </div>
+        <div class="ad-slot ad-sidebar-tall">300×600 — Sidebar Half Page</div>
+      </div>
+    </aside>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════ FOOTER -->
+<footer>
+  <!-- Footer leaderboard ad -->
+  <div style="display:flex;justify-content:center;margin-bottom:2.5rem;">
+    <div class="ad-slot ad-leaderboard" style="max-width:728px;">728×90 — Footer Ad</div>
+  </div>
+
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">NeuralPulse</div>
+      <p class="footer-desc">The sharpest AI and technology coverage for engineers, researchers, and founders who need signal, not noise. Published daily from San Francisco.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <a href="#">Artificial Intelligence</a>
+      <a href="#">Large Language Models</a>
+      <a href="#">Hardware & Chips</a>
+      <a href="#">Policy & Safety</a>
+      <a href="#">Business & VC</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Team</a>
+      <a href="#">Careers</a>
+      <a href="#">Advertise</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">GDPR</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 NeuralPulse Media LLC. All rights reserved.</span>
+    <span>Built for speed · Optimized for AdSense · Designed for readers</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════ JS -->
+<script>
+  // Date in header
+  const now = new Date();
+  const opts = { weekday:'short', month:'short', day:'numeric', year:'numeric' };
+
+  // Page state
+  function showHome(e) {
+    if (e) e.preventDefault();
+    document.getElementById('homeContent').classList.remove('hidden');
+    document.getElementById('articlePage').classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showArticle(e) {
+    if (e) e.preventDefault();
+    document.getElementById('homeContent').classList.add('hidden');
+    document.getElementById('articlePage').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterTag(e, tag) {
+    if (e) e.preventDefault();
+    // In production: filter articles by tag
+    document.querySelectorAll('.nav-bar a').forEach(a => a.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+
+  // Duplicate ticker for seamless loop
+  const ticker = document.getElementById('ticker');
+  ticker.innerHTML += ticker.innerHTML;
+
+  // Lazy load images with IntersectionObserver
+  if ('IntersectionObserver' in window) {
+    const imgs = document.querySelectorAll('img[loading="lazy"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.src = e.target.dataset.src || e.target.src;
+          observer.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '200px' });
+    imgs.forEach(img => observer.observe(img));
+  }
+
+  // Scroll-triggered animation
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animationPlayState = 'running';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => {
+    el.style.animationPlayState = 'paused';
+    io.observe(el);
+  });
+</script>
+
+<!-- ═══════════════════════════════════════════ ADSENSE SETUP GUIDE (in comments) -->
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║            GOOGLE ADSENSE SETUP CHECKLIST               ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║                                                          ║
+  ║  1. Apply at: adsense.google.com                         ║
+  ║  2. Add to <head>:                                       ║
+  ║     <script async src="https://pagead2.googlesyndication║
+  ║     .com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXX"  ║
+  ║     crossorigin="anonymous"></script>                    ║
+  ║                                                          ║
+  ║  3. Replace each .ad-slot div with:                      ║
+  ║     <ins class="adsbygoogle"                             ║
+  ║       style="display:block"                              ║
+  ║       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"           ║
+  ║       data-ad-slot="XXXXXXXXXX"                          ║
+  ║       data-ad-format="auto"                              ║
+  ║       data-full-width-responsive="true">                 ║
+  ║     </ins>                                               ║
+  ║     <script>(adsbygoogle=window.adsbygoogle||[])         ║
+  ║       .push({});</script>                                ║
+  ║                                                          ║
+  ║  4. HIGH-VALUE AD PLACEMENTS IN THIS TEMPLATE:           ║
+  ║     • Above header (leaderboard) — highest CPM           ║
+  ║     • Article top (before hero image) — 2nd highest      ║
+  ║     • Mid-article — very high viewability                ║
+  ║     • Sidebar 300×600 (half page) — premium CPM         ║
+  ║     • In-feed between content sections                   ║
+  ║                                                          ║
+  ║  5. TARGET RPM: $8-$20 for Tech/AI niche                 ║
+  ║     Need for $1k/day at $10 RPM: 100,000 daily PVs       ║
+  ║                                                          ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+
+</body>
+</html>
